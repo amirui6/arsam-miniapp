@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arsam Academy</title>
+<meta name="claude:search" content="Mobile mini app preview for a language academy. A first-visit screen lets the learner enter a name, pick a term and choose one of four color themes. Tabs cover home, courses, a report card lookup, tuition payment with a ten minute countdown and card number, and an editable profile with photo. Looks like a clean modern Telegram Mini App.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fd;--sf:#fff;--ink:#0b1b4a;--mu:#5a6a93;--ln:#dce5f7;--ac:#1b5fd6;--ai:#fff;--as:#e6eefc;--am:#e9a23b;--wr:#d64545}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:400 15px/1.7 "Plus Jakarta Sans",Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+button,input,textarea,select{font-family:inherit;color:inherit}
+#app{flex:1;overflow-y:auto}
+.w{max-width:560px;margin:0 auto;padding:0 18px 28px}
+.mu{color:var(--mu);font-size:13px}
+h2.t{font-size:19px;font-weight:800;margin:22px 0 2px}
+.top{display:flex;gap:12px;align-items:center;padding:16px 0 2px}
+.hi{font-weight:800;font-size:19px;line-height:1.4}
+.av{border-radius:50%;background:var(--ac);color:var(--ai);display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.hero{background:var(--ac);color:var(--ai);border-radius:20px;padding:18px;margin-top:14px}
+.hero h2{font-size:22px;font-weight:800;line-height:1.4}
+.hero .k{font-size:13px;opacity:.88}
+.hero button{margin-top:12px;border:0;border-radius:12px;min-height:42px;padding:0 18px;background:var(--ai);color:var(--ac);font-weight:600}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-top:12px}
+.cd h3{font-size:16px;font-weight:600}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tl button{background:var(--as);border:0;border-radius:14px;min-height:78px;font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tl svg{stroke:var(--ac)}
+.rw{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.rw:last-child{border:0}
+.rw h3{font-size:15px;font-weight:600}
+.rw p{font-size:14px;color:var(--mu)}
+.fl{display:inline-block;font-size:12px;font-weight:600;padding:0 10px;border-radius:99px;background:var(--am);color:#2a1c00}
+.fc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fc span{font-size:12px;padding:0 10px;border-radius:99px;background:var(--as)}
+.bt{margin-top:10px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ac);color:var(--ai);font-weight:600;font-size:15px}
+.bt.g{background:transparent;color:var(--ac);border:1px solid var(--ln)}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}
+.ch{flex:none;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--ln);background:var(--sf);font-weight:600;font-size:13px}
+.ch[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+input,textarea,select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:8px 12px;font-size:15px;margin-top:8px}
+textarea{min-height:80px;resize:none}
+label{font-size:13px;color:var(--mu);display:block;margin-top:10px}
+.ph{position:relative;width:96px;margin:22px auto 6px}
+.cam{position:absolute;bottom:0;right:0;width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);background:var(--ac);color:var(--ai);display:grid;place-items:center;padding:0}
+.cam svg{width:16px;height:16px}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tp button{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;text-align:start}
+.tp button[aria-checked=true]{border-color:var(--ac)}
+.sw{width:34px;height:34px;border-radius:50%;flex:none;border:1px solid var(--ln);display:grid;place-items:center}
+.sw i{width:14px;height:14px;border-radius:50%;display:block}
+.em{text-align:center;color:var(--mu);padding:22px 0}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--as);border-radius:14px;padding:12px 14px;margin-top:8px;direction:ltr}
+.cn span{font:700 19px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.cp{border:0;border-radius:10px;background:var(--ac);color:var(--ai);padding:0 14px;min-height:38px;font-weight:600}
+.timer{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ac);line-height:1.3}
+.timer.lo{color:var(--wr)}
+.big{font-size:22px;font-weight:800}
+.ob{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.brand{font:800 38px/1.2 "Plus Jakarta Sans",sans-serif}
+.brand small{display:block;font-size:14px;font-weight:600;color:var(--mu)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{min-height:58px;border:0;background:none;color:var(--mu);font-weight:600;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav svg{width:22px;height:22px}
+nav button[aria-selected=true]{color:var(--ac)}
+#toast{position:fixed;left:0;right:0;bottom:84px;margin:auto;width:max-content;max-width:88%;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px;font-size:13px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+</style></head>
+<body>
+<div id="app"></div><nav id="nav" role="tablist" aria-label="Sections" hidden></nav><div id="toast" role="status" hidden></div>
+<script>
+// Sample data: edit prices, names and texts here.
+const DATA={channel:"https://t.me/ArsamAcademy_Official",admin:"https://t.me/mreza1012",card:"6063731270660849",holder:"حمید رضا محمدی",minutes:10,
+books:[["Summit 1",3000000,"Summit"],["Summit 2",4000000,"Summit"],["Top Notch 1",2500000,"Top Notch"],["Top Notch 2",2500000,"Top Notch"],["Top Notch 3",2500000,"Top Notch"]],
+about:{"Summit":"For upper-intermediate and advanced learners.","Top Notch":"For beginners up to intermediate learners."},
+news:[{w:"Dec 21",t:"Winter term registration is open",x:"Pick your course in Courses or message the manager.",p:1},
+{w:"Dec 19",t:"Free placement test",x:"Contact the manager to book your time."},
+{w:"Dec 16",t:"Pronunciation workshop",x:"A one-day workshop for all levels was held."}]};
+const TERMS=[];DATA.books.forEach(b=>["A","B"].forEach(g=>TERMS.push([b[0]+" "+g,b[1]])));
+const price=t=>(TERMS.find(x=>x[0]===t)||[0,0])[1],mny=n=>n.toLocaleString("en-US")+" Toman";
+const TH={
+ocean:{n:"Ocean",d:{bg:"#f3f6fd",sf:"#fff",ink:"#0b1b4a",mu:"#5a6a93",ln:"#dce5f7",ac:"#1b5fd6",ai:"#fff",as:"#e6eefc"}},
+matcha:{n:"Matcha",d:{bg:"#eef3ea",sf:"#fff",ink:"#1c2a1f",mu:"#566a58",ln:"#d6e1d0",ac:"#3f7d4e",ai:"#fff",as:"#dfeadb"}},
+lavender:{n:"Lavender",d:{bg:"#f3f0fb",sf:"#fff",ink:"#231a45",mu:"#655b8a",ln:"#ddd6f1",ac:"#6b4fd3",ai:"#fff",as:"#e7e1f8"}},
+obsidian:{n:"Obsidian",d:{bg:"#0e0f12",sf:"#17191e",ink:"#f1f3f5",mu:"#9aa1ab",ln:"#272b33",ac:"#b8f45a",ai:"#10140a",as:"#1f2414"}}};
+const IC={home:"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",book:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM6.5 17H20v4H6.5a2.5 2.5 0 0 1 0-4z",doc:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8",card:"M2 5h20v14H2zM2 10h20",user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",send:"M22 2L11 13M22 2l-7 20-4-9-9-4z",cam:"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"};
+const tg=window.Telegram&&Telegram.WebApp,U=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
+if(tg){tg.ready();tg.expand()}
+const NS="http://www.w3.org/2000/svg",KEY="arsam.v3";
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const add=(p,...k)=>(k.forEach(x=>x&&p.append(x)),p);
+const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const ic=n=>{const s=sv("svg",{viewBox:"0 0 24 24","class":"i","aria-hidden":"true"});s.append(sv("path",{d:IC[n]}));return s};
+const D0={name:"",about:"",theme:"ocean",photo:"",term:TERMS[0][0],lid:"",done:false};
+let S=Object.assign({},D0);try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nm=()=>S.name||U.first_name||"Learner";
+const app=document.getElementById("app"),nav=document.getElementById("nav"),tt=document.getElementById("toast");
+let tm,tick,pay=null,cur="home";
+const toast=m=>{tt.textContent=m;tt.hidden=false;clearTimeout(tm);tm=setTimeout(()=>tt.hidden=true,2200)};
+const op=u=>tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,"_blank");
+const ask=(m,cb)=>{if(tg&&tg.showConfirm)tg.showConfirm(m,ok=>ok&&cb());else if(confirm(m))cb()};
+function applyTheme(){const d=(TH[S.theme]||TH.ocean).d;for(const x in d)document.documentElement.style.setProperty("--"+x,d[x]);
+try{tg.setHeaderColor(d.bg);tg.setBackgroundColor(d.bg);tg.setBottomBarColor&&tg.setBottomBarColor(d.sf)}catch(e){}}
+function av(sz){const a=h("div","av");a.style.cssText="width:"+sz+"px;height:"+sz+"px;font-size:"+sz/2.4+"px";
+const src=S.photo||U.photo_url;if(src){const i=h("img");i.alt="";i.src=src;i.onerror=()=>{i.remove();a.textContent=nm().charAt(0)};a.append(i)}else a.textContent=nm().charAt(0);return a}
+function chips(a){const f=h("div","fc");a.forEach(x=>f.append(h("span","",x)));return f}
+function news(list){const c=h("div","cd");list.forEach(n=>{const r=h("article","rw"),b=h("div");if(n.p)b.append(h("span","fl","Important"));add(b,h("h3","",n.t),h("p","",n.x));add(r,h("div","mu",n.w),b);c.append(r)});return c}
+function termSel(){const s=h("select");s.setAttribute("aria-label","Term");TERMS.forEach(t=>{const o=h("option","",t[0]);o.value=t[0];s.append(o)});s.value=S.term;return s}
+function picker(){const g=h("div","tp");g.setAttribute("role","radiogroup");g.setAttribute("aria-label","Theme");
+Object.keys(TH).forEach(k=>{const b=h("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",S.theme===k);
+const s=h("span","sw"),dot=h("i");s.style.background=TH[k].d.bg;dot.style.background=TH[k].d.ac;s.append(dot);add(b,s,h("span","",TH[k].n));
+b.onclick=()=>{S.theme=k;save();applyTheme();g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===b));try{tg.HapticFeedback.selectionChanged()}catch(e){}};g.append(b)});return g}
+function brand(){const b=h("div","brand","Arsam");b.append(h("small","","Academy"));return b}
+
+function Home(){const b=h("div","w"),t=h("div","top");
+add(t,av(46),add(h("div"),h("div","hi","Hello "+nm()),h("div","mu",S.term)));b.append(t);
+const pb=h("button","","Pay tuition");pb.type="button";pb.onclick=()=>go("tuition");
+b.append(add(h("div","hero"),h("div","k","Your term"),h("h2","",S.term),h("div","",mny(price(S.term))),pb));
+const tl=h("div","tl");[["book","Courses",()=>go("courses")],["doc","Report card",()=>go("report")],["card","Pay tuition",()=>go("tuition")],["chat","Contact manager",()=>op(DATA.admin)],["send","Channel",()=>op(DATA.channel)]].forEach(x=>{const k=h("button");k.type="button";add(k,ic(x[0]),h("span","",x[1]));k.onclick=x[2];tl.append(k)});
+add(b,tl,h("h2","t","Announcements"),news(DATA.news));return b}
+
+let cf="All",cq="";
+function Courses(){const b=h("div","w");add(b,h("h2","t","Courses"),h("p","mu","Find the right book for you."));
+const q=h("input");q.type="search";q.placeholder="Search courses";q.setAttribute("aria-label","Search courses");q.value=cq;
+const cs=h("div","chs"),ls=h("div");
+const draw=()=>{ls.textContent="";const r=DATA.books.filter(c=>(cf==="All"||c[2]===cf)&&c[0].toLowerCase().includes(cq.toLowerCase()));if(!r.length)ls.append(h("p","em","No courses found."));
+r.forEach(c=>{const d=h("article","cd"),g=h("button","bt","Register");g.type="button";g.onclick=()=>op(DATA.admin);add(d,h("h3","",c[0]),chips([c[2],"Groups A · B",mny(c[1])+" / term"]),h("p","mu",DATA.about[c[2]]),g);ls.append(d)})};
+q.oninput=()=>{cq=q.value.trim();draw()};
+["All","Top Notch","Summit"].forEach(l=>{const x=h("button","ch",l);x.type="button";x.setAttribute("aria-pressed",l===cf);x.onclick=()=>{cf=l;cs.querySelectorAll(".ch").forEach(y=>y.setAttribute("aria-pressed",y===x));draw()};cs.append(x)});
+add(b,q,cs,ls);draw();return b}
+
+function Report(){const b=h("div","w");add(b,h("h2","t","Report card"),h("p","mu","Enter your Academy ID to see your report card."));
+const c=h("div","cd"),i=h("input"),out=h("div"),bt=h("button","bt","Show my report card");i.value=S.lid;i.maxLength=20;i.setAttribute("aria-label","Academy ID");bt.type="button";
+bt.onclick=()=>{const v=i.value.trim();out.textContent="";if(!v){toast("Please enter your Academy ID");return}S.lid=v;save();add(out,add(h("div","em"),h("b","","ID: "+v),h("br"),"No report card has been recorded for you yet."))};
+add(c,h("label","","Academy ID"),i,bt,out);b.append(c);return b}
+
+function Tuition(){const b=h("div","w");b.append(h("h2","t","Pay tuition"));
+if(pay&&pay.end&&Date.now()>=pay.end){pay=null;toast("Your payment time ran out")}
+const c=h("div","cd");
+if(pay&&pay.done){const sd=h("button","bt","Send receipt to manager"),hm=h("button","bt g","Back to Home");sd.type=hm.type="button";
+sd.onclick=()=>op(DATA.admin+"?text="+encodeURIComponent("Receipt for "+pay.term+" - "+mny(price(pay.term))+" - "+nm()));hm.onclick=()=>{pay=null;go("home")};
+add(c,h("h3","","Thank you!"),h("p","mu","Please send your payment receipt (photo or screenshot) to the manager. Your payment will be confirmed soon."),sd,hm)}
+else if(pay){const dl=new Date(pay.end).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),tmr=h("div","timer","10:00"),cn=h("div","cn"),cp=h("button","cp","Copy"),ho=h("div","mu",DATA.holder),pd=h("button","bt","I’ve paid"),cl=h("button","bt g","Cancel payment");
+tmr.setAttribute("role","timer");ho.setAttribute("dir","auto");cp.type=pd.type=cl.type="button";
+cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(DATA.card).then(()=>toast("Card number copied"),()=>toast("Press and hold the number to copy"))};
+pd.onclick=()=>{pay={done:true,term:pay.term};go("tuition")};cl.onclick=()=>{pay=null;go("tuition")};
+add(cn,h("span","",DATA.card.replace(/(\d{4})(?=\d)/g,"$1 ")),cp);
+add(c,h("p","mu","Term: "+pay.term),h("div","big",mny(price(pay.term))),h("p","mu","You have "+DATA.minutes+" minutes. Pay before "+dl+"."),tmr,h("label","","Card number"),cn,ho,pd,cl);
+const upd=()=>{const s=Math.max(0,Math.ceil((pay.end-Date.now())/1000));tmr.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");tmr.classList.toggle("lo",s<=60);
+if(s===0){clearInterval(tick);pay=null;app.textContent="";add(app,add(h("div","w ob"),h("h2","t","Payment cancelled"),h("p","mu","Time is up. Taking you back to Home…")));setTimeout(()=>go("home"),3000)}};
+tick=setInterval(upd,1000);upd()}
+else{const ts=termSel(),pr=h("div","big"),nx=h("button","bt","Next");nx.type="button";const u=()=>pr.textContent=mny(price(ts.value));ts.onchange=u;u();
+nx.onclick=()=>{pay={term:ts.value,end:Date.now()+DATA.minutes*60000};go("tuition")};
+add(c,h("label","","Select your term"),ts,h("p","mu","Tuition fee"),pr,h("p","mu","After you press Next you will have "+DATA.minutes+" minutes to pay."),nx)}
+b.append(c);return b}
+
+function Profile(){const b=h("div","w"),ph=h("div","ph"),cam=h("button","cam"),f=h("input");
+cam.type="button";cam.append(ic("cam"));cam.setAttribute("aria-label","Change profile photo");f.type="file";f.accept="image/*";f.hidden=true;cam.onclick=()=>f.click();
+f.onchange=()=>{const file=f.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const s=Math.min(i.width,i.height);c.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,256,256);S.photo=c.toDataURL("image/jpeg",.82);save();const y=app.scrollTop;paint();app.scrollTop=y;toast("Photo saved")};i.src=r.result};r.readAsDataURL(file)};
+add(ph,av(96),cam,f);b.append(ph);
+const me=h("div","hi",nm()),id=h("div","mu","Learner ID: "+(S.lid||"not set yet"));me.style.textAlign=id.style.textAlign="center";b.append(me,id);
+const ni=h("input"),ts=termSel(),ai=h("textarea"),sb=h("button","bt","Save profile");
+ni.value=S.name||U.first_name||"";ni.maxLength=30;ni.setAttribute("dir","auto");ni.setAttribute("aria-label","Display name");ai.value=S.about;ai.maxLength=80;ai.setAttribute("dir","auto");ai.setAttribute("aria-label","About me");sb.type="button";
+sb.onclick=()=>{S.name=ni.value.trim();S.term=ts.value;S.about=ai.value.trim();save();toast("Profile saved")};
+add(b,add(h("div","cd"),h("label","","Display name"),ni,h("label","","Your term"),ts,h("label","","About me"),ai,sb),h("h2","t","Theme"),picker());
+const rs=h("button","bt g","Clear data on this device");rs.type="button";rs.onclick=()=>ask("Clear your profile and theme on this device?",()=>{S=Object.assign({},D0);save();boot()});
+add(b,rs,h("p","mu","Your profile is saved on this device only."));return b}
+
+const TABS=[["home","Home","home",Home],["courses","Courses","book",Courses],["report","Report","doc",Report],["tuition","Tuition","card",Tuition],["profile","Profile","user",Profile]];
+function paint(){clearInterval(tick);app.textContent="";app.append(TABS.find(t=>t[0]===cur)[3]());nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===cur))}
+function go(id){cur=id;paint();app.scrollTop=0}
+function onboard(){nav.hidden=true;app.textContent="";const b=h("div","w ob"),ni=h("input"),ts=termSel(),go2=h("button","bt","Enter Arsam Academy");
+ni.value=S.name||U.first_name||"";ni.maxLength=30;ni.setAttribute("dir","auto");ni.setAttribute("aria-label","Your name");go2.type="button";
+go2.onclick=()=>{S.name=ni.value.trim()||U.first_name||"";S.term=ts.value;S.done=true;save();boot()};
+add(b,brand(),h("h2","t","Welcome!"),h("p","mu","Tell us your name, pick your term and choose a theme. You can change them any time in Profile."),h("label","","Your name"),ni,h("label","","Your term"),ts,h("h2","t","Theme"),picker(),go2);app.append(b)}
+function boot(){applyTheme();if(!S.done)return onboard();nav.hidden=false;nav.textContent="";TABS.forEach(t=>{const b=h("button");b.type="button";b.dataset.t=t[0];b.setAttribute("role","tab");add(b,ic(t[2]),h("span","",t[1]));b.onclick=()=>go(t[0]);nav.append(b)});go(cur)}
+boot();
+</script></body></html>
